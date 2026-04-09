@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, shrink-to-fit=no">
+  <title>RIJAS VS | Principal Full Stack & AI Engineer</title>
+  <!-- Google Fonts + Bootstrap + Font Awesome -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #0b0d10;
+      color: #e6edf3;
+      scroll-behavior: smooth;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* industrial scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #161b22;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #30363d;
+      border-radius: 0;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #1f6feb;
+    }
+
+    /* glass-morphism industrial card */
+    .card-industrial {
+      background: rgba(22, 27, 34, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(48, 54, 61, 0.8);
+      border-radius: 28px;
+      box-shadow: 0 20px 35px -8px rgba(0,0,0,0.7), 0 0 0 1px rgba(31, 111, 235, 0.1) inset;
+      transition: all 0.25s cubic-bezier(0.23, 1, 0.32, 1);
+      height: 100%;
+    }
+    .card-industrial:hover {
+      border-color: #1f6feb;
+      box-shadow: 0 24px 40px -12px #0a0c0e, 0 0 0 1px #1f6feb inset;
+      transform: translateY(-3px);
+    }
+
+    .section-header {
+      font-weight: 700;
+      font-size: clamp(1.5rem, 5vw, 2.2rem);
+      letter-spacing: -0.02em;
+      color: #ffffff;
+      margin-bottom: clamp(1.5rem, 4vw, 2.5rem);
+      display: flex;
+      align-items: center;
+      gap: clamp(10px, 2vw, 16px);
+      border-left: 6px solid #1f6feb;
+      padding-left: clamp(15px, 3vw, 24px);
+    }
+    .section-header i {
+      color: #1f6feb;
+      font-size: clamp(1.5rem, 4vw, 2rem);
+      background: rgba(31,111,235,0.15);
+      padding: clamp(8px, 2vw, 10px);
+      border-radius: 14px;
+    }
+
+    .pill-badge {
+      background: rgba(31, 111, 235, 0.12);
+      color: #a5d8ff;
+      font-size: clamp(0.65rem, 2vw, 0.75rem);
+      font-weight: 600;
+      padding: 0.35rem 1.2rem;
+      border-radius: 40px;
+      font-family: 'JetBrains Mono', monospace;
+      border: 1px solid rgba(31,111,235,0.3);
+      backdrop-filter: blur(4px);
+      letter-spacing: 0.3px;
+      white-space: nowrap;
+    }
+
+    .date-tag {
+      font-size: clamp(0.65rem, 2vw, 0.7rem);
+      font-weight: 600;
+      color: #b1bac4;
+      background: #21262d;
+      padding: 0.25rem 1rem;
+      border-radius: 30px;
+      font-family: 'JetBrains Mono', monospace;
+      border: 1px solid #30363d;
+      white-space: nowrap;
+    }
+
+    .skill-tag {
+      background: #161b22;
+      color: #e6edf3;
+      border-radius: 40px;
+      padding: 0.3rem 1.2rem;
+      font-size: clamp(0.7rem, 2vw, 0.75rem);
+      font-weight: 500;
+      font-family: 'JetBrains Mono', monospace;
+      border: 1px solid #30363d;
+      transition: all 0.15s;
+      margin-bottom: 4px;
+    }
+    .skill-tag:hover {
+      background: #1f6feb;
+      border-color: #1f6feb;
+      color: white;
+      box-shadow: 0 0 12px rgba(31,111,235,0.5);
+    }
+
+    .job-title {
+      font-weight: 700;
+      font-size: clamp(1.1rem, 3vw, 1.3rem);
+      color: #ffffff;
+      letter-spacing: -0.01em;
+    }
+    .company-name {
+      font-weight: 600;
+      color: #1f6feb;
+      font-size: clamp(0.8rem, 2.5vw, 0.9rem);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    /* hero industrial background */
+    .hero-industrial {
+      background: radial-gradient(circle at 30% 20%, #1a2533, #0b0d10 90%);
+      border-bottom: 1px solid #21262d;
+      position: relative;
+      overflow: hidden;
+      padding-top: 100px;
+      padding-bottom: 60px;
+    }
+    .hero-industrial::before {
+      content: "";
+      position: absolute;
+      width: 150%;
+      height: 150%;
+      background: radial-gradient(circle at 70% 0%, rgba(31,111,235,0.15), transparent 60%);
+      top: -30%;
+      left: -20%;
+      pointer-events: none;
+    }
+
+    .btn-primary-industrial {
+      background: linear-gradient(135deg, #1f6feb 0%, #174ea6 100%);
+      border: none;
+      border-radius: 60px;
+      padding: 0.8rem 2.2rem;
+      font-weight: 700;
+      font-size: clamp(0.8rem, 2.5vw, 0.9rem);
+      color: white;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      box-shadow: 
+        0 1px 1px rgba(0,0,0,0.11), 
+        0 2px 2px rgba(0,0,0,0.11), 
+        0 4px 4px rgba(0,0,0,0.11), 
+        0 8px 8px rgba(0,0,0,0.11), 
+        0 4px 15px rgba(31,111,235,0.4);
+      transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.1);
+      white-space: nowrap;
+    }
+    .btn-primary-industrial:hover {
+      background: linear-gradient(135deg, #388bfd 0%, #1f6feb 100%);
+      transform: translateY(-2px);
+      box-shadow: 
+        0 1px 1px rgba(0,0,0,0.15), 
+        0 2px 2px rgba(0,0,0,0.15), 
+        0 4px 4px rgba(0,0,0,0.15), 
+        0 8px 8px rgba(0,0,0,0.15), 
+        0 15px 30px -10px rgba(31,111,235,0.6);
+      border-color: rgba(255,255,255,0.4);
+    }
+    .btn-primary-industrial::after {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: linear-gradient(45deg, transparent, rgba(255,255,255,0.15), transparent);
+      transform: rotate(45deg);
+      transition: all 0.7s ease-in-out;
+      pointer-events: none;
+    }
+    .btn-primary-industrial:hover::after {
+      left: 100%;
+    }
+
+    .dropdown-menu-industrial {
+      background: rgba(13, 17, 23, 0.95);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid #30363d;
+      border-radius: 16px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.8), 0 0 0 1px rgba(31,111,235,0.1) inset;
+      padding: 8px;
+      margin-top: 12px !important;
+      animation: dropSlide 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+    }
+    @keyframes dropSlide {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .dropdown-menu-industrial::before {
+      content: "";
+      position: absolute;
+      top: -6px;
+      right: 28px;
+      width: 12px;
+      height: 12px;
+      background: rgba(13, 17, 23, 0.95);
+      border-top: 1px solid #30363d;
+      border-left: 1px solid #30363d;
+      transform: rotate(45deg);
+      z-index: -1;
+    }
+    .dropdown-item-industrial {
+      color: #8b949e !important;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .dropdown-item-industrial:hover {
+      background: rgba(31,111,235,0.1);
+      color: white !important;
+      transform: translateX(4px);
+    }
+    .dropdown-item-industrial i {
+      color: #1f6feb;
+      font-size: 1rem;
+      width: 18px;
+      text-align: center;
+      opacity: 0.8;
+      transition: all 0.2s;
+    }
+    .dropdown-item-industrial:hover i {
+      opacity: 1;
+      transform: scale(1.1);
+    }
+
+    .btn-outline-industrial {
+      border: 1.5px solid #30363d;
+      border-radius: 60px;
+      padding: 0.8rem 2rem;
+      font-weight: 600;
+      font-size: clamp(0.8rem, 2.5vw, 0.95rem);
+      color: #e6edf3;
+      background: transparent;
+      backdrop-filter: blur(8px);
+      white-space: nowrap;
+    }
+    .btn-outline-industrial:hover {
+      border-color: #1f6feb;
+      background: rgba(31,111,235,0.08);
+      color: white;
+    }
+
+    .text-gradient {
+      background: linear-gradient(135deg, #ffffff 20%, #a5d8ff 80%);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .navbar-industrial {
+      backdrop-filter: blur(20px);
+      background: rgba(13, 17, 23, 0.8);
+      border-bottom: 1px solid #21262d;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+      padding: 0.5rem 0;
+    }
+    .nav-link-industrial {
+      font-weight: 500;
+      color: #c9d1d9;
+      margin: 0 0.3rem;
+      padding: 0.5rem 1rem !important;
+      border-radius: 40px;
+      font-size: clamp(0.85rem, 2vw, 1rem);
+    }
+    .nav-link-industrial:hover, .nav-link-industrial.active {
+      color: white;
+      background: rgba(31,111,235,0.15);
+    }
+
+    .stat-highlight {
+      font-size: clamp(1.8rem, 5vw, 2.2rem);
+      font-weight: 800;
+      color: white;
+      line-height: 1.2;
+    }
+
+    footer {
+      border-top: 1px solid #21262d;
+      background: #0b0d10;
+      color: #8b949e;
+      font-size: clamp(0.75rem, 2vw, 0.85rem);
+    }
+
+    /* Responsive breakpoints */
+    @media (max-width: 1200px) {
+      .container {
+        max-width: 960px;
+      }
+    }
+
+    @media (max-width: 992px) {
+      .container {
+        max-width: 720px;
+      }
+      .navbar-collapse {
+        background: rgba(13, 17, 23, 0.95);
+        backdrop-filter: blur(20px);
+        padding: 20px;
+        border-radius: 20px;
+        margin-top: 10px;
+        border: 1px solid #30363d;
+      }
+      .navbar-nav {
+        margin-bottom: 15px;
+      }
+      .nav-link-industrial {
+        padding: 12px !important;
+        margin: 5px 0;
+      }
+      .hero-industrial {
+        padding-top: 120px;
+      }
+      .display-3 {
+        font-size: clamp(2.5rem, 8vw, 3.5rem);
+      }
+      .btn-group {
+        width: 100%;
+      }
+      .btn-primary-industrial {
+        width: 100%;
+        justify-content: center;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        max-width: 540px;
+      }
+      .navbar-brand {
+        font-size: 1.5rem !important;
+      }
+      .hero-industrial {
+        padding-top: 100px;
+        padding-bottom: 40px;
+      }
+      .display-3 {
+        font-size: clamp(2rem, 7vw, 2.8rem);
+      }
+      .lead {
+        font-size: clamp(0.9rem, 3vw, 1.1rem);
+      }
+      .card-industrial {
+        padding: 1.5rem !important;
+        border-radius: 20px;
+      }
+      .section-header {
+        margin-bottom: 1.5rem;
+      }
+      .skill-tag {
+        font-size: 0.7rem;
+        padding: 0.25rem 0.9rem;
+      }
+      .pill-badge {
+        font-size: 0.65rem;
+        padding: 0.25rem 0.9rem;
+      }
+      .contact-info {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+      }
+    }
+
+    @media (max-width: 576px) {
+      .container {
+        padding-left: 15px;
+        padding-right: 15px;
+      }
+      .navbar-brand {
+        font-size: 1.3rem !important;
+      }
+      .hero-industrial {
+        padding-top: 90px;
+      }
+      .display-3 {
+        font-size: clamp(1.8rem, 6vw, 2.2rem);
+      }
+      .text-gradient {
+        background: none;
+        -webkit-text-fill-color: #a5d8ff;
+        color: #a5d8ff;
+      }
+      .hero-actions {
+        flex-direction: column;
+        width: 100%;
+      }
+      .hero-actions .btn {
+        width: 100%;
+        justify-content: center;
+      }
+      .btn-outline-industrial {
+        width: 100%;
+      }
+      .pill-badge {
+        font-size: 0.6rem;
+        padding: 0.2rem 0.7rem;
+        white-space: normal;
+      }
+      .card-industrial {
+        padding: 1.2rem !important;
+      }
+      .job-title {
+        font-size: 1.1rem;
+      }
+      .company-name {
+        font-size: 0.75rem;
+      }
+      .stat-highlight {
+        font-size: 1.5rem;
+      }
+      .contact-section-title {
+        font-size: 1.8rem;
+      }
+      footer {
+        text-align: center;
+      }
+      footer .d-flex {
+        justify-content: center;
+        text-align: center;
+      }
+    }
+
+    @media (max-width: 400px) {
+      .navbar-toggler {
+        padding: 0.25rem 0.5rem;
+      }
+      .display-3 {
+        font-size: 1.6rem;
+      }
+      .pill-badge {
+        font-size: 0.55rem;
+        padding: 0.2rem 0.6rem;
+      }
+      .date-tag {
+        font-size: 0.6rem;
+        padding: 0.2rem 0.7rem;
+      }
+    }
+
+    /* Utility classes for responsive text */
+    .text-responsive {
+      font-size: clamp(0.8rem, 2.5vw, 1rem);
+    }
+    
+    /* Improved touch targets for mobile */
+    @media (max-width: 768px) {
+      .btn, .nav-link, .dropdown-item {
+        min-height: 44px;
+        display: flex;
+        align-items: center;
+      }
+      .skill-tag {
+        min-height: 32px;
+        display: inline-flex;
+        align-items: center;
+      }
+    }
+
+    /* Fix for iOS momentum scrolling */
+    .card-industrial {
+      -webkit-overflow-scrolling: touch;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Navigation: responsive industrial -->
+<nav class="navbar navbar-expand-lg fixed-top navbar-industrial">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="#" style="letter-spacing: -0.8px; font-size: clamp(1.3rem, 4vw, 2rem);">RIJAS<span style="color:#1f6feb;">.VS</span></a>
+    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarTop" aria-controls="navbarTop" aria-expanded="false" aria-label="Toggle navigation">
+      <i class="fas fa-bars" style="color:#1f6feb; font-size: clamp(1.2rem, 3vw, 1.5rem);"></i>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarTop">
+      <ul class="navbar-nav ms-auto gap-1 gap-lg-2 align-items-lg-center">
+        <li class="nav-item"><a class="nav-link nav-link-industrial" href="#experience">Experience</a></li>
+        <li class="nav-item"><a class="nav-link nav-link-industrial" href="#skills">Tech Stack</a></li>
+        <li class="nav-item"><a class="nav-link nav-link-industrial" href="#projects">Projects</a></li>
+        <li class="nav-item"><a class="nav-link nav-link-industrial" href="#contact">Contact</a></li>
+      </ul>
+      <div class="btn-group ms-lg-3 mt-2 mt-lg-0">
+        <button type="button" class="btn btn-primary-industrial dropdown-toggle d-flex align-items-center w-100" data-bs-toggle="dropdown" aria-expanded="false">
+          <span>Resume</span> <i class="fas fa-caret-down ms-2"></i>
+        </button>
+        <ul class="dropdown-menu dropdown-menu-end dropdown-menu-industrial">
+          <li><a class="dropdown-item dropdown-item-industrial" href="assets/resume_viewer.html" target="_blank" rel="noopener"><i class="fas fa-eye"></i> View Resume</a></li>
+          <li><a class="dropdown-item dropdown-item-industrial" href="assets/Rijas_Resume.pdf" download="Rijas_Resume.pdf"><i class="fas fa-download"></i> Download Resume</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero Section - fully responsive -->
+<section class="hero-industrial">
+  <div class="container py-4 py-lg-5 position-relative">
+    <div class="row align-items-center g-4 g-lg-5">
+      <div class="col-lg-7">
+        <div class="d-flex gap-2 flex-wrap mb-3 mb-lg-4">
+          <span class="pill-badge"><i class="fas fa-microchip me-1 me-lg-2"></i> Principal Engineer</span>
+          <span class="pill-badge"><i class="fas fa-robot me-1 me-lg-2"></i> AI Systems</span>
+          <span class="pill-badge"><i class="fas fa-cloud me-1 me-lg-2"></i> Distributed APIs</span>
+        </div>
+        <h1 class="display-3 fw-bold mb-2 mb-lg-3" style="line-height: 1.1;">
+          RIJAS VS<br>
+          <span class="text-gradient">Full Stack & AI Architect</span>
+        </h1>
+        <p class="fs-5 fs-lg-4 fw-light mb-2 mb-lg-3" style="color:#a5d8ff;">Python · Django · React · LLM Agents</p>
+        <p class="lead mb-3 mb-lg-4" style="color:#b1bac4; max-width: 90%;">
+          Architecting scalable, intelligent systems for Fortune 500 standards. 2+ years of deep engineering in high-performance APIs, real-time AI agents, and full-stack product delivery.
+        </p>
+        <div class="d-flex flex-wrap gap-2 gap-lg-3 hero-actions">
+          <a href="#projects" class="btn btn-primary-industrial"><i class="fas fa-code-branch me-2"></i>Explore Engineering</a>
+          <a href="#contact" class="btn btn-outline-industrial"><i class="fas fa-paper-plane me-2"></i>Connect</a>
+        </div>
+      </div>
+      <div class="col-lg-5">
+        <div class="card-industrial p-3 p-lg-4">
+          <h5 class="fw-semibold mb-2 mb-lg-3" style="color:#e6edf3; font-size: clamp(1rem, 3vw, 1.25rem);">
+            <i class="fas fa-bullseye me-2" style="color:#1f6feb;"></i>Engineering Manifesto
+          </h5>
+          <p class="small" style="color:#b1bac4; font-size: clamp(0.8rem, 2.5vw, 0.875rem);">
+            Deliver enterprise-grade software with a focus on reliability, security, and AI-driven innovation. Targeting world-class teams at Google, Microsoft, IBM — ready for impact at scale.
+          </p>
+          <hr style="background:#30363d; opacity:0.5;">
+          <div class="d-flex gap-2 gap-lg-3 flex-wrap small">
+            <span style="font-size: clamp(0.75rem, 2vw, 0.875rem);"><i class="fas fa-map-pin me-1" style="color:#1f6feb;"></i> Aluva, IN</span>
+            <span style="font-size: clamp(0.75rem, 2vw, 0.875rem);"><i class="fas fa-satellite me-1" style="color:#1f6feb;"></i> Remote · Global</span>
+            <span style="font-size: clamp(0.75rem, 2vw, 0.875rem);"><i class="fas fa-bolt me-1" style="color:#1f6feb;"></i> Immediate</span>
+          </div>
+          <div class="mt-3 d-flex gap-2 align-items-center">
+            <span class="stat-highlight">5+</span> 
+            <span class="align-self-end mb-1" style="color:#8b949e; font-size: clamp(0.7rem, 2vw, 0.875rem);">production apps</span>
+            <span class="ms-2 ms-lg-3 stat-highlight">100%</span> 
+            <span class="align-self-end mb-1" style="color:#8b949e; font-size: clamp(0.7rem, 2vw, 0.875rem);">client success</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="container my-4 my-lg-5 pt-2 pt-lg-4">
+  <!-- Experience Section -->
+  <section id="experience" class="mb-4 mb-lg-5">
+    <div class="section-header">
+      <i class="fas fa-briefcase"></i> Industry Experience
+    </div>
+    <div class="row g-3 g-lg-4">
+      <div class="col-md-6 col-lg-4">
+        <div class="card-industrial p-3 p-lg-4">
+          <div class="d-flex justify-content-between align-items-start flex-wrap mb-2 mb-lg-3">
+            <span class="date-tag"><i class="far fa-calendar me-1"></i> May 2025 – Present</span>
+          </div>
+          <h3 class="job-title">AI Engineer (LLM)</h3>
+          <div class="company-name mb-2">Algorytham Technologies</div>
+          <p class="small" style="color:#b1bac4; font-size: clamp(0.75rem, 2.5vw, 0.875rem);">
+            Designed API-first AI backends & intelligent call agents. Deployed low-latency inference pipelines. Optimized LLM integration for production resilience.
+          </p>
+          <div class="mt-3 d-flex flex-wrap gap-2">
+            <span class="skill-tag">Python</span> <span class="skill-tag">FastAPI</span> <span class="skill-tag">AI Agents</span> <span class="skill-tag">RAG</span>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <div class="card-industrial p-3 p-lg-4">
+          <div class="d-flex justify-content-between align-items-start flex-wrap mb-2 mb-lg-3">
+            <span class="date-tag"><i class="far fa-calendar me-1"></i> Sep 2024 – May 2025</span>
+          </div>
+          <h3 class="job-title">Full Stack Engineer</h3>
+          <div class="company-name mb-2">Ayoma Classic & Ocherry</div>
+          <p class="small" style="color:#b1bac4; font-size: clamp(0.75rem, 2.5vw, 0.875rem);">
+            Architected Django+React solutions. Reduced API latency by 30% through query optimization and caching. Integrated Stripe and custom payment flows.
+          </p>
+          <div class="mt-3 d-flex flex-wrap gap-2">
+            <span class="skill-tag">Django</span> <span class="skill-tag">React</span> <span class="skill-tag">PostgreSQL</span> <span class="skill-tag">DRF</span>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <div class="card-industrial p-3 p-lg-4">
+          <div class="d-flex justify-content-between align-items-start flex-wrap mb-2 mb-lg-3">
+            <span class="date-tag"><i class="far fa-calendar me-1"></i> Apr 2024 – Sep 2024</span>
+          </div>
+          <h3 class="job-title">Backend Developer</h3>
+          <div class="company-name mb-2">Zillion Info Solutions</div>
+          <p class="small" style="color:#b1bac4; font-size: clamp(0.75rem, 2.5vw, 0.875rem);">
+            Developed scalable REST APIs with DRF & JWT. Maintained CI pipelines and version control workflows. Delivered 3rd party API integrations.
+          </p>
+          <div class="mt-3 d-flex flex-wrap gap-2">
+            <span class="skill-tag">DRF</span> <span class="skill-tag">JWT</span> <span class="skill-tag">Git</span> <span class="skill-tag">SQL</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills Section -->
+  <section id="skills" class="mb-4 mb-lg-5">
+    <div class="section-header">
+      <i class="fas fa-microchip"></i> Technical Arsenal
+    </div>
+    <div class="row g-3 g-lg-4">
+      <div class="col-lg-7">
+        <div class="card-industrial p-3 p-lg-4">
+          <div class="row g-3 g-lg-4">
+            <div class="col-12 col-sm-6">
+              <h6 class="fw-semibold mb-2 mb-lg-3" style="font-size: clamp(0.9rem, 2.5vw, 1rem);">
+                <i class="fas fa-server me-2" style="color:#1f6feb;"></i>Backend & APIs
+              </h6>
+              <div class="d-flex flex-wrap gap-2">
+                <span class="skill-tag">Python</span><span class="skill-tag">Django</span><span class="skill-tag">DRF</span><span class="skill-tag">Flask</span><span class="skill-tag">FastAPI</span><span class="skill-tag">REST</span>
+              </div>
+            </div>
+            <div class="col-12 col-sm-6">
+              <h6 class="fw-semibold mb-2 mb-lg-3" style="font-size: clamp(0.9rem, 2.5vw, 1rem);">
+                <i class="fab fa-react me-2" style="color:#1f6feb;"></i>Frontend Core
+              </h6>
+              <div class="d-flex flex-wrap gap-2">
+                <span class="skill-tag">React.js</span><span class="skill-tag">React Native</span><span class="skill-tag">Expo</span><span class="skill-tag">TypeScript</span><span class="skill-tag">Next.js</span>
+              </div>
+            </div>
+            <div class="col-12 col-sm-6">
+              <h6 class="fw-semibold mb-2 mb-lg-3" style="font-size: clamp(0.9rem, 2.5vw, 1rem);">
+                <i class="fas fa-database me-2" style="color:#1f6feb;"></i>Data & Storage
+              </h6>
+              <div class="d-flex flex-wrap gap-2">
+                <span class="skill-tag">PostgreSQL</span><span class="skill-tag">MySQL</span><span class="skill-tag">SQL Server</span><span class="skill-tag">Supabase</span><span class="skill-tag">Redis</span>
+              </div>
+            </div>
+            <div class="col-12 col-sm-6">
+              <h6 class="fw-semibold mb-2 mb-lg-3" style="font-size: clamp(0.9rem, 2.5vw, 1rem);">
+                <i class="fas fa-cloud-upload-alt me-2" style="color:#1f6feb;"></i>DevOps & Infra
+              </h6>
+              <div class="d-flex flex-wrap gap-2">
+                <span class="skill-tag">Git/GitHub</span><span class="skill-tag">Docker</span><span class="skill-tag">Postman</span><span class="skill-tag">C#/.NET</span><span class="skill-tag">Arduino</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-5">
+        <div class="card-industrial p-3 p-lg-4">
+          <h6 class="fw-semibold mb-2 mb-lg-3" style="font-size: clamp(0.9rem, 2.5vw, 1rem);">
+            <i class="fas fa-crown me-2" style="color:#1f6feb;"></i>Core Engineering Strengths
+          </h6>
+          <div class="row g-2 g-lg-3">
+            <div class="col-6"><div class="d-flex align-items-center gap-2 gap-lg-3"><i class="fas fa-brain" style="color:#1f6feb; font-size: clamp(0.9rem, 2vw, 1rem);"></i> <span style="font-size: clamp(0.75rem, 2.5vw, 0.9rem);">Algorithm Design</span></div></div>
+            <div class="col-6"><div class="d-flex align-items-center gap-2 gap-lg-3"><i class="fas fa-shield-alt" style="color:#1f6feb;"></i> <span style="font-size: clamp(0.75rem, 2.5vw, 0.9rem);">Secure Architecture</span></div></div>
+            <div class="col-6"><div class="d-flex align-items-center gap-2 gap-lg-3"><i class="fas fa-rocket" style="color:#1f6feb;"></i> <span style="font-size: clamp(0.75rem, 2.5vw, 0.9rem);">Performance Tuning</span></div></div>
+            <div class="col-6"><div class="d-flex align-items-center gap-2 gap-lg-3"><i class="fas fa-code" style="color:#1f6feb;"></i> <span style="font-size: clamp(0.75rem, 2.5vw, 0.9rem);">Clean Code</span></div></div>
+            <div class="col-6"><div class="d-flex align-items-center gap-2 gap-lg-3"><i class="fas fa-users-cog" style="color:#1f6feb;"></i> <span style="font-size: clamp(0.75rem, 2.5vw, 0.9rem);">Cross-team Collab</span></div></div>
+            <div class="col-6"><div class="d-flex align-items-center gap-2 gap-lg-3"><i class="fas fa-search" style="color:#1f6feb;"></i> <span style="font-size: clamp(0.75rem, 2.5vw, 0.9rem);">System Observability</span></div></div>
+          </div>
+          <hr style="background:#30363d;">
+          <div style="font-size: clamp(0.75rem, 2.5vw, 0.9rem);"><i class="fas fa-certificate me-2" style="color:#1f6feb;"></i> <strong>Advanced Training:</strong> Python Full Stack (Zion IT, 8mo) + AI specialisation</div>
+          <div class="mt-2" style="font-size: clamp(0.75rem, 2.5vw, 0.9rem);"><i class="fas fa-graduation-cap me-2" style="color:#1f6feb;"></i> <strong>Diploma in ECE</strong> — 2023</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects Section -->
+  <section id="projects" class="mb-4 mb-lg-5">
+    <div class="section-header">
+      <i class="fas fa-cubes"></i> Signature Systems
+    </div>
+    <div class="row g-3 g-lg-4">
+      <div class="col-md-6 col-lg-4">
+        <div class="card-industrial p-3 p-lg-4 d-flex flex-column">
+          <div class="d-flex align-items-center gap-2 gap-lg-3 mb-2 mb-lg-3">
+            <span style="background:#1f6feb20; padding:8px 10px; border-radius:18px;"><i class="fas fa-store fs-5 fs-lg-3" style="color:#1f6feb;"></i></span>
+            <h5 class="fw-bold mb-0" style="font-size: clamp(1rem, 3vw, 1.25rem);">E‑Commerce Mesh</h5>
+          </div>
+          <p class="small" style="color:#b1bac4; font-size: clamp(0.75rem, 2.5vw, 0.875rem);">
+            Django + React + Stripe. Micro-frontend ready, optimized checkout flow, real-time inventory.
+          </p>
+          <div class="mt-auto d-flex flex-wrap gap-2">
+            <span class="skill-tag">Django</span> <span class="skill-tag">React</span> <span class="skill-tag">Stripe</span>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <div class="card-industrial p-3 p-lg-4 d-flex flex-column">
+          <div class="d-flex align-items-center gap-2 gap-lg-3 mb-2 mb-lg-3">
+            <span style="background:#1f6feb20; padding:8px 10px; border-radius:18px;"><i class="fas fa-headset fs-5 fs-lg-3" style="color:#1f6feb;"></i></span>
+            <h5 class="fw-bold mb-0" style="font-size: clamp(1rem, 3vw, 1.25rem);">AI Call Orchestrator</h5>
+          </div>
+          <p class="small" style="color:#b1bac4; font-size: clamp(0.75rem, 2.5vw, 0.875rem);">
+            LLM-powered intelligent call agent with Twilio & real-time NLP. API-first, stack-agnostic.
+          </p>
+          <div class="mt-auto d-flex flex-wrap gap-2">
+            <span class="skill-tag">FastAPI</span> <span class="skill-tag">Twilio</span> <span class="skill-tag">OpenAI</span>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <div class="card-industrial p-3 p-lg-4 d-flex flex-column">
+          <div class="d-flex align-items-center gap-2 gap-lg-3 mb-2 mb-lg-3">
+            <span style="background:#1f6feb20; padding:8px 10px; border-radius:18px;"><i class="fas fa-mobile-alt fs-5 fs-lg-3" style="color:#1f6feb;"></i></span>
+            <h5 class="fw-bold mb-0" style="font-size: clamp(1rem, 3vw, 1.25rem);">Retail Ops Suite</h5>
+          </div>
+          <p class="small" style="color:#b1bac4; font-size: clamp(0.75rem, 2.5vw, 0.875rem);">
+            React Native Expo + Supabase real-time. Offline-first, barcode scanning, analytics.
+          </p>
+          <div class="mt-auto d-flex flex-wrap gap-2">
+            <span class="skill-tag">React Native</span> <span class="skill-tag">Supabase</span>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <div class="card-industrial p-3 p-lg-4 d-flex flex-column">
+          <div class="d-flex align-items-center gap-2 gap-lg-3 mb-2 mb-lg-3">
+            <span style="background:#1f6feb20; padding:8px 10px; border-radius:18px;"><i class="fas fa-blog fs-5 fs-lg-3" style="color:#1f6feb;"></i></span>
+            <h5 class="fw-bold mb-0" style="font-size: clamp(1rem, 3vw, 1.25rem);">Enterprise CMS</h5>
+          </div>
+          <p class="small" style="color:#b1bac4; font-size: clamp(0.75rem, 2.5vw, 0.875rem);">
+            DRF + React, rich text, role-based access, high-performance caching.
+          </p>
+          <div class="mt-auto d-flex flex-wrap gap-2">
+            <span class="skill-tag">DRF</span> <span class="skill-tag">React</span> <span class="skill-tag">Redis</span>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <div class="card-industrial p-3 p-lg-4 d-flex flex-column">
+          <div class="d-flex align-items-center gap-2 gap-lg-3 mb-2 mb-lg-3">
+            <span style="background:#1f6feb20; padding:8px 10px; border-radius:18px;"><i class="fas fa-robot fs-5 fs-lg-3" style="color:#1f6feb;"></i></span>
+            <h5 class="fw-bold mb-0" style="font-size: clamp(1rem, 3vw, 1.25rem);">Cognitive Chatbot</h5>
+          </div>
+          <p class="small" style="color:#b1bac4; font-size: clamp(0.75rem, 2.5vw, 0.875rem);">
+            Flask + WebSockets, context-aware AI, integrated knowledge base.
+          </p>
+          <div class="mt-auto d-flex flex-wrap gap-2">
+            <span class="skill-tag">Flask</span> <span class="skill-tag">Socket.io</span> <span class="skill-tag">LLM</span>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <div class="card-industrial p-3 p-lg-4 d-flex flex-column">
+          <div class="d-flex align-items-center gap-2 gap-lg-3 mb-2 mb-lg-3">
+            <span style="background:#1f6feb20; padding:8px 10px; border-radius:18px;"><i class="fas fa-network-wired fs-5 fs-lg-3" style="color:#1f6feb;"></i></span>
+            <h5 class="fw-bold mb-0" style="font-size: clamp(1rem, 3vw, 1.25rem);">Analytics Dashboard</h5>
+          </div>
+          <p class="small" style="color:#b1bac4; font-size: clamp(0.75rem, 2.5vw, 0.875rem);">
+            React + D3, real-time data streams, executive KPI monitoring.
+          </p>
+          <div class="mt-auto d-flex flex-wrap gap-2">
+            <span class="skill-tag">React</span> <span class="skill-tag">D3</span> <span class="skill-tag">WebSocket</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="mb-4 mb-lg-5">
+    <div class="card-industrial p-4 p-lg-5">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-7">
+          <h2 class="fw-bold mb-2 mb-lg-3" style="font-size: clamp(1.8rem, 5vw, 2.5rem);">Collaborate on the next frontier.</h2>
+          <p class="lead mb-3 mb-lg-4" style="color:#b1bac4; font-size: clamp(0.9rem, 3vw, 1.25rem);">
+            Ready to contribute to high-stakes engineering at Google, IBM, Microsoft, and beyond. Let's build resilient, intelligent systems.
+          </p>
+          <div class="d-flex flex-column flex-sm-row flex-wrap gap-3 gap-lg-4 align-items-sm-center">
+            <a href="mailto:rijasvs7860@gmail.com" class="text-decoration-none fw-medium" style="color:#e6edf3; font-size: clamp(0.85rem, 2.5vw, 1rem);">
+              <i class="fas fa-envelope me-2" style="color:#1f6feb;"></i> rijasvs7860@gmail.com
+            </a>
+            <a href="tel:+918929187917" class="text-decoration-none fw-medium" style="color:#e6edf3; font-size: clamp(0.85rem, 2.5vw, 1rem);">
+              <i class="fas fa-phone-alt me-2" style="color:#1f6feb;"></i> +91 89218 91787
+            </a>
+            <span style="font-size: clamp(0.85rem, 2.5vw, 1rem);">
+              <i class="fas fa-location-dot me-2" style="color:#1f6feb;"></i>Aluva, Kerala, India
+            </span>
+          </div>
+        </div>
+        <div class="col-lg-5 text-lg-end">
+          <div class="d-flex flex-column flex-sm-row gap-2 gap-lg-3 justify-content-lg-end">
+            <a href="https://github.com/enelistra" class="btn btn-outline-industrial" style="white-space: nowrap;">
+              <i class="fab fa-github me-1"></i> GitHub
+            </a>
+            <a href="https://www.linkedin.com/in/rijas-v-s-04a568305/" class="btn btn-outline-industrial" style="white-space: nowrap;">
+              <i class="fab fa-linkedin me-1"></i> LinkedIn
+            </a>
+          </div>
+          <p class="small mt-3 mt-lg-4" style="color:#8b949e; font-size: clamp(0.7rem, 2vw, 0.875rem);">
+            <i class="fas fa-shield"></i> API-first · AI agent specialist · industrial grade
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<footer class="py-3 py-lg-4">
+  <div class="container">
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-center">
+      <span class="small mb-2 mb-md-0" style="font-size: clamp(0.7rem, 2vw, 0.85rem);">
+        © 2026 RIJAS VS — Full Stack & AI Principal · Built for enterprise
+      </span>
+      <div>
+        <a href="assets/Rijas_Resume.pdf" class="text-secondary text-decoration-none small" download="Rijas_Resume.pdf" style="font-size: clamp(0.7rem, 2vw, 0.85rem);">
+          Resume (PDF)
+        </a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  (function() {
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-link-industrial');
+    
+    function updateActive() {
+      let currentId = '';
+      const scrollPos = window.scrollY + 180;
+      
+      sections.forEach(section => {
+        const offsetTop = section.offsetTop;
+        const height = section.offsetHeight;
+        if (scrollPos >= offsetTop && scrollPos < offsetTop + height) {
+          currentId = section.getAttribute('id');
+        }
+      });
+      
+      navLinks.forEach(link => {
+        link.classList.remove('active');
+        link.style.background = 'transparent';
+        if (link.getAttribute('href') === `#${currentId}`) {
+          link.classList.add('active');
+          link.style.background = 'rgba(31,111,235,0.15)';
+          link.style.color = 'white';
+        } else {
+          link.style.color = '#c9d1d9';
+        }
+      });
+    }
+    
+    window.addEventListener('scroll', updateActive);
+    window.addEventListener('load', updateActive);
+    
+    // Close mobile menu when clicking a link
+    const navCollapse = document.querySelector('.navbar-collapse');
+    const navToggler = document.querySelector('.navbar-toggler');
+    
+    navLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        if (window.innerWidth < 992 && navCollapse.classList.contains('show')) {
+          navCollapse.classList.remove('show');
+        }
+      });
+    });
+    
+    console.log("RIJAS VS | Industrial‑grade portfolio — optimized for FAANG+ standards");
+  })();
+</script>
+
+</body>
+</html>

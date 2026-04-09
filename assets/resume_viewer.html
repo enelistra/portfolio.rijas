@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Resume Viewer — RIJAS VS</title>
+  <style>body{margin:0;height:100vh;display:flex;flex-direction:column}header{padding:12px;background:#0b0d10;color:#e6edf3;display:flex;justify-content:space-between;align-items:center}iframe{flex:1;border:none;width:100%}</style>
+</head>
+<body>
+  <header>
+    <div>RIJAS VS — Resume</div>
+    <div>
+      <button id="downloadBtn" style="background:#1f6feb;color:#fff;border:none;padding:8px 12px;border-radius:8px;cursor:pointer">Download</button>
+    </div>
+  </header>
+  <iframe id="pdfFrame" title="Resume viewer"></iframe>
+
+  <script>
+    const pdfUrl = 'Rijas_Resume.pdf';
+    document.getElementById('pdfFrame').src = pdfUrl;
+
+    document.getElementById('downloadBtn').addEventListener('click', () => {
+      const a = document.createElement('a');
+      a.href = pdfUrl;
+      a.download = 'Rijas_Resume.pdf';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    });
+
+    // If opened with ?download=1, trigger download automatically.
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('download')) {
+      // Small delay to ensure browser handles the download request correctly
+      setTimeout(() => document.getElementById('downloadBtn').click(), 500);
+    }
+  </script>
+</body>
+</html>
